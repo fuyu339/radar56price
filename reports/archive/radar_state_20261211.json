@@ -1,0 +1,2598 @@
+{
+ "report_date": "2026-12-11",
+ "run_time": "13:15 Australia/Adelaide",
+ "delay_mode": false,
+ "structure_basis": {
+  "MN": "2026-11",
+  "W1": "2026-12-04",
+  "D1": "2026-12-10"
+ },
+ "markets_base_date": {
+  "A股": "2026-12-10",
+  "港股": "不适用",
+  "欧洲": "不适用",
+  "美股": "不适用",
+  "外汇": "2026-12-10",
+  "加密": "2026-12-10"
+ },
+ "symbols": [
+  {
+   "code": "DXY",
+   "grade": "B",
+   "key_zone": {
+    "low": 104.63999938964844,
+    "high": 106.5199966430664,
+    "stars": 4,
+    "tests": 5,
+    "last_test": "2024-04-30",
+    "polarity": "无"
+   },
+   "price": 105.61000061035156,
+   "d": 0.0,
+   "pct": 0.0,
+   "z": 0.0,
+   "atr_period": "MN",
+   "env": {
+    "MN": "上升",
+    "W1": "上升",
+    "D1": "上升",
+    "main": "上升"
+   },
+   "signal": {
+    "state": "已失效",
+    "pattern": "Pinbar(勉强)",
+    "source": "书",
+    "direction": "逆向",
+    "rr": 5.272094692464608
+   },
+   "score": {
+    "S_MN": 88.45,
+    "S_W1": 88.0,
+    "S_D1": 62.599999999999994,
+    "bonus": 8,
+    "total": 89.83000000000001,
+    "pa": 65.0,
+    "action": 65.4235,
+    "rank": 0
+   },
+   "flags": [
+    "确认突破↑",
+    "确认突破↑",
+    "确认突破↑",
+    "确认突破↑",
+    "假突破(收回区内)"
+   ]
+  },
+  {
+   "code": "US2Y",
+   "grade": "C",
+   "key_zone": null,
+   "price": 0,
+   "d": 0,
+   "pct": 0,
+   "z": null,
+   "atr_period": "-",
+   "env": {},
+   "signal": {
+    "state": "无信号",
+    "pattern": null,
+    "source": null,
+    "direction": null,
+    "rr": 0
+   },
+   "score": {
+    "S_MN": 0,
+    "S_W1": 0,
+    "S_D1": 0,
+    "bonus": 0,
+    "total": 0,
+    "pa": 0,
+    "action": 0,
+    "rank": 0
+   },
+   "flags": [
+    "无法确认"
+   ]
+  },
+  {
+   "code": "US10Y",
+   "grade": "B",
+   "key_zone": {
+    "low": 495.08109305586134,
+    "high": 504.3189504316875,
+    "stars": 4,
+    "tests": 1,
+    "last_test": "2023-10-31",
+    "polarity": "无"
+   },
+   "price": 492.8999900817871,
+   "d": 2.1811029740742356,
+   "pct": 0.4425041627029297,
+   "z": 0.07083145642998769,
+   "atr_period": "MN",
+   "env": {
+    "MN": "上升",
+    "W1": "震荡",
+    "D1": "下降",
+    "main": "震荡"
+   },
+   "signal": {
+    "state": "无信号",
+    "pattern": null,
+    "source": null,
+    "direction": null,
+    "rr": 0.6907148804407063
+   },
+   "score": {
+    "S_MN": 85.6,
+    "S_W1": 83.35,
+    "S_D1": 75.85,
+    "bonus": 8,
+    "total": 90.375,
+    "pa": 0,
+    "action": 0,
+    "rank": 0
+   },
+   "flags": [
+    "疑似突破↑"
+   ]
+  },
+  {
+   "code": "EUR/USD",
+   "grade": "B",
+   "key_zone": {
+    "low": 1.0888501405715942,
+    "high": 1.0978032350540161,
+    "stars": 4,
+    "tests": 6,
+    "last_test": "2024-11-08",
+    "polarity": "无"
+   },
+   "price": 1.0892059803009033,
+   "d": 0.0,
+   "pct": 0.0,
+   "z": 0.0,
+   "atr_period": "W1",
+   "env": {
+    "MN": "下降",
+    "W1": "震荡",
+    "D1": "下降",
+    "main": "震荡"
+   },
+   "signal": {
+    "state": "已失效",
+    "pattern": "Pinbar(标准)",
+    "source": "书",
+    "direction": "逆向",
+    "rr": 1.3216617035898355
+   },
+   "score": {
+    "S_MN": 85.6,
+    "S_W1": 85.9,
+    "S_D1": 82.0,
+    "bonus": 8,
+    "total": 92.805,
+    "pa": 45.0,
+    "action": 0,
+    "rank": 0
+   },
+   "flags": [
+    "确认跌破↓",
+    "确认跌破↓",
+    "确认跌破↓",
+    "确认跌破↓"
+   ]
+  },
+  {
+   "code": "GBP/USD",
+   "grade": "B",
+   "key_zone": {
+    "low": 1.3000053759132113,
+    "high": 1.30477839750903,
+    "stars": 4,
+    "tests": 3,
+    "last_test": "2025-11-07",
+    "polarity": "无"
+   },
+   "price": 1.3050400018692017,
+   "d": 0.00026160436017175215,
+   "pct": 0.020045696668075895,
+   "z": 0.016442688656652674,
+   "atr_period": "W1",
+   "env": {
+    "MN": "震荡",
+    "W1": "下降",
+    "D1": "下降",
+    "main": "下降"
+   },
+   "signal": {
+    "state": "已失效",
+    "pattern": "Pinbar(勉强)",
+    "source": "书",
+    "direction": "逆向",
+    "rr": 0.7083218272077157
+   },
+   "score": {
+    "S_MN": 78.4,
+    "S_W1": 81.7,
+    "S_D1": 72.1,
+    "bonus": 8,
+    "total": 85.97999999999999,
+    "pa": 35.0,
+    "action": 0,
+    "rank": 0
+   },
+   "flags": [
+    "确认跌破↓",
+    "确认跌破↓",
+    "确认跌破↓"
+   ]
+  },
+  {
+   "code": "AUD/USD",
+   "grade": "B",
+   "key_zone": {
+    "low": 0.6576498746871948,
+    "high": 0.6666600108146667,
+    "stars": 4,
+    "tests": 7,
+    "last_test": "2025-10-31",
+    "polarity": "无"
+   },
+   "price": 0.6600799560546875,
+   "d": 0.0,
+   "pct": 0.0,
+   "z": 0.0,
+   "atr_period": "W1",
+   "env": {
+    "MN": "震荡",
+    "W1": "震荡",
+    "D1": "震荡",
+    "main": "震荡"
+   },
+   "signal": {
+    "state": "待确认",
+    "pattern": "刺破线",
+    "source": "书(量化阈值=本系统口径)",
+    "direction": "方向不明确",
+    "rr": 1.874449089900011
+   },
+   "score": {
+    "S_MN": 90.1,
+    "S_W1": 85.9,
+    "S_D1": 84.1,
+    "bonus": 8,
+    "total": 95.13,
+    "pa": 52.5,
+    "action": 73.4289090825001,
+    "rank": 0
+   },
+   "flags": [
+    "假突破(收回区内)",
+    "确认跌破↓",
+    "确认跌破↓",
+    "确认跌破↓",
+    "确认跌破↓"
+   ]
+  },
+  {
+   "code": "NZD/USD",
+   "grade": "B",
+   "key_zone": {
+    "low": 0.549070417881012,
+    "high": 0.5627588629722595,
+    "stars": 5,
+    "tests": 4,
+    "last_test": "2026-06-30",
+    "polarity": "无"
+   },
+   "price": 0.5438417792320251,
+   "d": 0.005228638648986816,
+   "pct": 0.9614264384708231,
+   "z": 0.2322367290177534,
+   "atr_period": "MN",
+   "env": {
+    "MN": "下降",
+    "W1": "下降",
+    "D1": "下降",
+    "main": "下降"
+   },
+   "signal": {
+    "state": "无信号",
+    "pattern": null,
+    "source": null,
+    "direction": null,
+    "rr": 0
+   },
+   "score": {
+    "S_MN": 85.3,
+    "S_W1": 92.8,
+    "S_D1": 86.8,
+    "bonus": 8,
+    "total": 96.3,
+    "pa": 0,
+    "action": 0,
+    "rank": 0
+   },
+   "flags": [
+    "确认跌破↓",
+    "确认跌破↓"
+   ]
+  },
+  {
+   "code": "USD/JPY",
+   "grade": "B",
+   "key_zone": {
+    "low": 159.43800354003906,
+    "high": 161.94200134277344,
+    "stars": 5,
+    "tests": 4,
+    "last_test": "2026-04-30",
+    "polarity": "无"
+   },
+   "price": 161.093994140625,
+   "d": 0.0,
+   "pct": 0.0,
+   "z": 0.0,
+   "atr_period": "MN",
+   "env": {
+    "MN": "震荡",
+    "W1": "上升",
+    "D1": "上升",
+    "main": "上升"
+   },
+   "signal": {
+    "state": "待确认",
+    "pattern": "Pinbar(标准)",
+    "source": "书",
+    "direction": "逆向",
+    "rr": 7.950880423523882
+   },
+   "score": {
+    "S_MN": 89.5,
+    "S_W1": 82.3,
+    "S_D1": 86.64999999999999,
+    "bonus": 8,
+    "total": 94.2675,
+    "pa": 55.0,
+    "action": 82.420375,
+    "rank": 2
+   },
+   "flags": [
+    "假突破(收回区内)",
+    "确认突破↑"
+   ]
+  },
+  {
+   "code": "USD/CHF",
+   "grade": "B",
+   "key_zone": {
+    "low": 0.8515177599021366,
+    "high": 0.8590822585991451,
+    "stars": 4,
+    "tests": 1,
+    "last_test": "2023-07-31",
+    "polarity": "无"
+   },
+   "price": 0.853410005569458,
+   "d": 0.0,
+   "pct": 0.0,
+   "z": 0.0,
+   "atr_period": "MN",
+   "env": {
+    "MN": "上升",
+    "W1": "上升",
+    "D1": "上升",
+    "main": "上升"
+   },
+   "signal": {
+    "state": "待确认",
+    "pattern": "刺破线",
+    "source": "书(量化阈值=本系统口径)",
+    "direction": "顺向",
+    "rr": 6.392039751435893
+   },
+   "score": {
+    "S_MN": 69.7,
+    "S_W1": 86.8,
+    "S_D1": 67.6,
+    "bonus": 8,
+    "total": 83.16,
+    "pa": 80.0,
+    "action": 77.422,
+    "rank": 0
+   },
+   "flags": [
+    "确认突破↑",
+    "假突破(收回区内)",
+    "确认突破↑",
+    "假突破(收回区内)"
+   ]
+  },
+  {
+   "code": "USD/CAD",
+   "grade": "B",
+   "key_zone": {
+    "low": 1.424780011177063,
+    "high": 1.4298900365829468,
+    "stars": 4,
+    "tests": 3,
+    "last_test": "2026-10-16",
+    "polarity": "无"
+   },
+   "price": 1.4289499521255493,
+   "d": 0.0,
+   "pct": 0.0,
+   "z": 0.0,
+   "atr_period": "W1",
+   "env": {
+    "MN": "上升",
+    "W1": "上升",
+    "D1": "下降",
+    "main": "上升"
+   },
+   "signal": {
+    "state": "待确认",
+    "pattern": "刺破线",
+    "source": "书(量化阈值=本系统口径)",
+    "direction": "逆向",
+    "rr": 3.052657821688425
+   },
+   "score": {
+    "S_MN": 82.60000000000001,
+    "S_W1": 90.10000000000001,
+    "S_D1": 81.1,
+    "bonus": 8,
+    "total": 92.85,
+    "pa": 65.0,
+    "action": 81.7825,
+    "rank": 4
+   },
+   "flags": [
+    "确认突破↑"
+   ]
+  },
+  {
+   "code": "XAU/USD",
+   "grade": "B",
+   "key_zone": {
+    "low": 3509.89990234375,
+    "high": 3955.39990234375,
+    "stars": 5,
+    "tests": 2,
+    "last_test": "2026-06-30",
+    "polarity": "无"
+   },
+   "price": 3669.39990234375,
+   "d": 0.0,
+   "pct": 0.0,
+   "z": 0.0,
+   "atr_period": "MN",
+   "env": {
+    "MN": "下降",
+    "W1": "下降",
+    "D1": "震荡",
+    "main": "下降"
+   },
+   "signal": {
+    "state": "待确认",
+    "pattern": "Pinbar(勉强)",
+    "source": "书",
+    "direction": "逆向",
+    "rr": 4.923562619666026
+   },
+   "score": {
+    "S_MN": 83.5,
+    "S_W1": 77.2,
+    "S_D1": 66.4,
+    "bonus": 8,
+    "total": 85.02000000000001,
+    "pa": 65.0,
+    "action": 78.25900000000001,
+    "rank": 0
+   },
+   "flags": [
+    "确认跌破↓",
+    "确认跌破↓",
+    "确认跌破↓"
+   ]
+  },
+  {
+   "code": "XAG/USD",
+   "grade": "B",
+   "key_zone": {
+    "low": 37.255001068115234,
+    "high": 39.40999984741211,
+    "stars": 4,
+    "tests": 2,
+    "last_test": "2025-07-25",
+    "polarity": "无"
+   },
+   "price": 42.599998474121094,
+   "d": 3.1899986267089844,
+   "pct": 7.488259955330431,
+   "z": 0.696886491040032,
+   "atr_period": "W1",
+   "env": {
+    "MN": "下降",
+    "W1": "下降",
+    "D1": "上升",
+    "main": "下降"
+   },
+   "signal": {
+    "state": "无信号",
+    "pattern": null,
+    "source": null,
+    "direction": null,
+    "rr": 0
+   },
+   "score": {
+    "S_MN": 85.44999999999999,
+    "S_W1": 73.0,
+    "S_D1": 45.5,
+    "bonus": 0,
+    "total": 71.10499999999999,
+    "pa": 0,
+    "action": 0,
+    "rank": 0
+   },
+   "flags": [
+    "确认跌破↓",
+    "确认跌破↓"
+   ]
+  },
+  {
+   "code": "LME-CU",
+   "grade": "D",
+   "key_zone": null,
+   "price": 0,
+   "d": 0,
+   "pct": 0,
+   "z": null,
+   "atr_period": "-",
+   "env": {},
+   "signal": {
+    "state": "无信号",
+    "pattern": null,
+    "source": null,
+    "direction": null,
+    "rr": 0
+   },
+   "score": {
+    "S_MN": 0,
+    "S_W1": 0,
+    "S_D1": 0,
+    "bonus": 0,
+    "total": 0,
+    "pa": 0,
+    "action": 0,
+    "rank": 0
+   },
+   "flags": [
+    "无法确认"
+   ]
+  },
+  {
+   "code": "WTI",
+   "grade": "B",
+   "key_zone": {
+    "low": 72.27999877929688,
+    "high": 87.66999816894531,
+    "stars": 5,
+    "tests": 9,
+    "last_test": "2025-06-30",
+    "polarity": "无"
+   },
+   "price": 80.20999908447266,
+   "d": 0.0,
+   "pct": 0.0,
+   "z": 0.0,
+   "atr_period": "MN",
+   "env": {
+    "MN": "震荡",
+    "W1": "上升",
+    "D1": "下降",
+    "main": "上升"
+   },
+   "signal": {
+    "state": "待确认",
+    "pattern": "Pinbar(标准)",
+    "source": "书",
+    "direction": "逆向",
+    "rr": 4.38085113338055
+   },
+   "score": {
+    "S_MN": 83.35,
+    "S_W1": 83.5,
+    "S_D1": 84.85,
+    "bonus": 8,
+    "total": 91.7775,
+    "pa": 55.0,
+    "action": 81.299875,
+    "rank": 6
+   },
+   "flags": [
+    "假突破(收回区内)",
+    "疑似跌破↓"
+   ]
+  },
+  {
+   "code": "BTC/USDT",
+   "grade": "A",
+   "key_zone": {
+    "low": 48189.84,
+    "high": 60000.0,
+    "stars": 5,
+    "tests": 5,
+    "last_test": "2026-07-31",
+    "polarity": "无"
+   },
+   "price": 46920.25,
+   "d": 1269.5899999999965,
+   "pct": 2.705846622726854,
+   "z": 0.07528912014000654,
+   "atr_period": "MN",
+   "env": {
+    "MN": "震荡",
+    "W1": "上升",
+    "D1": "下降",
+    "main": "上升"
+   },
+   "signal": {
+    "state": "待确认",
+    "pattern": "吞没",
+    "source": "书",
+    "direction": "逆向",
+    "rr": 2.5961865496231966
+   },
+   "score": {
+    "S_MN": 92.5,
+    "S_W1": 81.7,
+    "S_D1": 68.8,
+    "bonus": 8,
+    "total": 90.795,
+    "pa": 65.0,
+    "action": 77.49263791352664,
+    "rank": 0
+   },
+   "flags": [
+    "假突破(收回区内)",
+    "确认跌破↓",
+    "疑似跌破↓",
+    "确认跌破↓",
+    "确认跌破↓"
+   ]
+  },
+  {
+   "code": "ETH/USDT",
+   "grade": "A",
+   "key_zone": {
+    "low": 1385.05,
+    "high": 1505.68,
+    "stars": 4,
+    "tests": 2,
+    "last_test": "2026-06-12",
+    "polarity": "无"
+   },
+   "price": 1449.36,
+   "d": 0.0,
+   "pct": 0.0,
+   "z": 0.0,
+   "atr_period": "W1",
+   "env": {
+    "MN": "震荡",
+    "W1": "上升",
+    "D1": "下降",
+    "main": "上升"
+   },
+   "signal": {
+    "state": "待确认",
+    "pattern": "吞没",
+    "source": "书",
+    "direction": "逆向",
+    "rr": 0
+   },
+   "score": {
+    "S_MN": 89.94999999999999,
+    "S_W1": 76.89999999999999,
+    "S_D1": 79.3,
+    "bonus": 8,
+    "total": 90.72,
+    "pa": 45.0,
+    "action": 0,
+    "rank": 0
+   },
+   "flags": [
+    "假突破(收回区内)",
+    "确认跌破↓",
+    "假突破(收回区内)",
+    "确认跌破↓",
+    "确认跌破↓"
+   ]
+  },
+  {
+   "code": "EUR/GBP",
+   "grade": "B",
+   "key_zone": {
+    "low": 0.8339999914169312,
+    "high": 0.8381999731063843,
+    "stars": 4,
+    "tests": 2,
+    "last_test": "2024-07-31",
+    "polarity": "无"
+   },
+   "price": 0.8345199823379517,
+   "d": 0.0,
+   "pct": 0.0,
+   "z": 0.0,
+   "atr_period": "MN",
+   "env": {
+    "MN": "下降",
+    "W1": "震荡",
+    "D1": "震荡",
+    "main": "震荡"
+   },
+   "signal": {
+    "state": "待确认",
+    "pattern": "Pinbar(标准)",
+    "source": "书",
+    "direction": "逆向",
+    "rr": 11.44606319649434
+   },
+   "score": {
+    "S_MN": 84.1,
+    "S_W1": 82.9,
+    "S_D1": 71.2,
+    "bonus": 8,
+    "total": 88.455,
+    "pa": 65.0,
+    "action": 79.80475,
+    "rank": 10
+   },
+   "flags": [
+    "确认跌破↓",
+    "确认跌破↓",
+    "疑似跌破↓"
+   ]
+  },
+  {
+   "code": "EUR/JPY",
+   "grade": "B",
+   "key_zone": {
+    "low": 174.84605827331544,
+    "high": 175.63593635559081,
+    "stars": 4,
+    "tests": 2,
+    "last_test": "2026-10-30",
+    "polarity": "无"
+   },
+   "price": 175.4510040283203,
+   "d": 0.0,
+   "pct": 0.0,
+   "z": 0.0,
+   "atr_period": "W1",
+   "env": {
+    "MN": "震荡",
+    "W1": "下降",
+    "D1": "震荡",
+    "main": "下降"
+   },
+   "signal": {
+    "state": "待确认",
+    "pattern": "Pinbar(勉强)",
+    "source": "书",
+    "direction": "顺向",
+    "rr": 0.8799325508493049
+   },
+   "score": {
+    "S_MN": 87.7,
+    "S_W1": 96.4,
+    "S_D1": 80.2,
+    "bonus": 8,
+    "total": 96.87,
+    "pa": 60.0,
+    "action": 0,
+    "rank": 0
+   },
+   "flags": [
+    "确认跌破↓",
+    "确认跌破↓",
+    "疑似跌破↓"
+   ]
+  },
+  {
+   "code": "EUR/CHF",
+   "grade": "B",
+   "key_zone": {
+    "low": 0.9265699982643127,
+    "high": 0.9336699843406677,
+    "stars": 4,
+    "tests": 13,
+    "last_test": "2026-11-20",
+    "polarity": "无"
+   },
+   "price": 0.9294000267982483,
+   "d": 0.0,
+   "pct": 0.0,
+   "z": 0.0,
+   "atr_period": "W1",
+   "env": {
+    "MN": "震荡",
+    "W1": "下降",
+    "D1": "下降",
+    "main": "下降"
+   },
+   "signal": {
+    "state": "待确认",
+    "pattern": "Pinbar(勉强)",
+    "source": "书",
+    "direction": "逆向",
+    "rr": 3.496051393627312
+   },
+   "score": {
+    "S_MN": 83.8,
+    "S_W1": 90.85,
+    "S_D1": 66.55,
+    "bonus": 8,
+    "total": 89.955,
+    "pa": 55.0,
+    "action": 80.47975,
+    "rank": 0
+   },
+   "flags": [
+    "确认跌破↓",
+    "疑似跌破↓"
+   ]
+  },
+  {
+   "code": "GBP/JPY",
+   "grade": "B",
+   "key_zone": {
+    "low": 209.5959930419922,
+    "high": 210.52099609375,
+    "stars": 4,
+    "tests": 3,
+    "last_test": "2026-08-07",
+    "polarity": "无"
+   },
+   "price": 210.22900390625,
+   "d": 0.0,
+   "pct": 0.0,
+   "z": 0.0,
+   "atr_period": "W1",
+   "env": {
+    "MN": "震荡",
+    "W1": "下降",
+    "D1": "上升",
+    "main": "下降"
+   },
+   "signal": {
+    "state": "待确认",
+    "pattern": "Pinbar(标准)",
+    "source": "书",
+    "direction": "顺向",
+    "rr": 2.609688407166306
+   },
+   "score": {
+    "S_MN": 90.1,
+    "S_W1": 86.5,
+    "S_D1": 81.7,
+    "bonus": 8,
+    "total": 94.74,
+    "pa": 70.0,
+    "action": 79.38040339305255,
+    "rank": 0
+   },
+   "flags": [
+    "确认跌破↓",
+    "疑似跌破↓"
+   ]
+  },
+  {
+   "code": "AUD/JPY",
+   "grade": "B",
+   "key_zone": {
+    "low": 104.44161385127477,
+    "high": 105.12938529423305,
+    "stars": 4,
+    "tests": 2,
+    "last_test": "2024-05-31",
+    "polarity": "无"
+   },
+   "price": 106.33100128173828,
+   "d": 1.2016159875052352,
+   "pct": 1.130071167411837,
+   "z": 0.5241345797973672,
+   "atr_period": "W1",
+   "env": {
+    "MN": "震荡",
+    "W1": "下降",
+    "D1": "震荡",
+    "main": "下降"
+   },
+   "signal": {
+    "state": "待确认",
+    "pattern": "刺破线",
+    "source": "书(量化阈值=本系统口径)",
+    "direction": "逆向",
+    "rr": 3.5437252661689906
+   },
+   "score": {
+    "S_MN": 69.1,
+    "S_W1": 77.2,
+    "S_D1": 79.75,
+    "bonus": 8,
+    "total": 82.5975,
+    "pa": 65.0,
+    "action": 77.168875,
+    "rank": 0
+   },
+   "flags": [
+    "确认跌破↓",
+    "确认跌破↓",
+    "确认跌破↓"
+   ]
+  },
+  {
+   "code": "NZD/JPY",
+   "grade": "B",
+   "key_zone": {
+    "low": 85.16999816894531,
+    "high": 87.86000061035156,
+    "stars": 4,
+    "tests": 6,
+    "last_test": "2025-10-31",
+    "polarity": "无"
+   },
+   "price": 87.59100341796875,
+   "d": 0.0,
+   "pct": 0.0,
+   "z": 0.0,
+   "atr_period": "MN",
+   "env": {
+    "MN": "上升",
+    "W1": "下降",
+    "D1": "震荡",
+    "main": "下降"
+   },
+   "signal": {
+    "state": "待确认",
+    "pattern": "吞没",
+    "source": "书",
+    "direction": "逆向",
+    "rr": 5.7491860829316686
+   },
+   "score": {
+    "S_MN": 87.25,
+    "S_W1": 93.4,
+    "S_D1": 84.55,
+    "bonus": 8,
+    "total": 64,
+    "pa": 65.0,
+    "action": 68.8,
+    "rank": 0
+   },
+   "flags": [
+    "确认跌破↓",
+    "确认跌破↓",
+    "确认跌破↓"
+   ]
+  },
+  {
+   "code": "CAD/JPY",
+   "grade": "B",
+   "key_zone": {
+    "low": 111.55500030517578,
+    "high": 112.7509994506836,
+    "stars": 5,
+    "tests": 5,
+    "last_test": "2026-02-13",
+    "polarity": "无"
+   },
+   "price": 112.74800109863281,
+   "d": 0.0,
+   "pct": 0.0,
+   "z": 0.0,
+   "atr_period": "W1",
+   "env": {
+    "MN": "下降",
+    "W1": "下降",
+    "D1": "上升",
+    "main": "下降"
+   },
+   "signal": {
+    "state": "待确认",
+    "pattern": "Pinbar(标准)",
+    "source": "书",
+    "direction": "顺向",
+    "rr": 6.258353516819975
+   },
+   "score": {
+    "S_MN": 73.0,
+    "S_W1": 88.3,
+    "S_D1": 81.7,
+    "bonus": 8,
+    "total": 88.53,
+    "pa": 80.0,
+    "action": 79.83850000000001,
+    "rank": 9
+   },
+   "flags": [
+    "确认跌破↓"
+   ]
+  },
+  {
+   "code": "CHF/JPY",
+   "grade": "B",
+   "key_zone": {
+    "low": 187.60000610351562,
+    "high": 189.09500122070312,
+    "stars": 4,
+    "tests": 2,
+    "last_test": "2026-10-02",
+    "polarity": "无"
+   },
+   "price": 188.7429962158203,
+   "d": 0.0,
+   "pct": 0.0,
+   "z": 0.0,
+   "atr_period": "W1",
+   "env": {
+    "MN": "上升",
+    "W1": "震荡",
+    "D1": "下降",
+    "main": "震荡"
+   },
+   "signal": {
+    "state": "待确认",
+    "pattern": "Pinbar(标准)",
+    "source": "书",
+    "direction": "逆向",
+    "rr": 4.848733095664822
+   },
+   "score": {
+    "S_MN": 92.2,
+    "S_W1": 86.5,
+    "S_D1": 80.2,
+    "bonus": 0,
+    "total": 87.205,
+    "pa": 65.0,
+    "action": 79.24225,
+    "rank": 0
+   },
+   "flags": [
+    "假突破(收回区内)",
+    "确认跌破↓"
+   ]
+  },
+  {
+   "code": "AUD/NZD",
+   "grade": "B",
+   "key_zone": {
+    "low": 1.212030053138733,
+    "high": 1.2196799516677856,
+    "stars": 4,
+    "tests": 3,
+    "last_test": "2026-07-31",
+    "polarity": "无"
+   },
+   "price": 1.2137199640274048,
+   "d": 0.0,
+   "pct": 0.0,
+   "z": 0.0,
+   "atr_period": "W1",
+   "env": {
+    "MN": "震荡",
+    "W1": "上升",
+    "D1": "下降",
+    "main": "上升"
+   },
+   "signal": {
+    "state": "待确认",
+    "pattern": "Pinbar(勉强)",
+    "source": "书",
+    "direction": "顺向",
+    "rr": 2.0672419719885293
+   },
+   "score": {
+    "S_MN": 79.3,
+    "S_W1": 78.25,
+    "S_D1": 79.9,
+    "bonus": 8,
+    "total": 87.08250000000001,
+    "pa": 80.0,
+    "action": 71.41414143323775,
+    "rank": 0
+   },
+   "flags": [
+    "假突破(收回区内)"
+   ]
+  },
+  {
+   "code": "EUR/AUD",
+   "grade": "B",
+   "key_zone": {
+    "low": 1.6379200220108032,
+    "high": 1.650320053100586,
+    "stars": 4,
+    "tests": 4,
+    "last_test": "2026-08-07",
+    "polarity": "无"
+   },
+   "price": 1.6499300003051758,
+   "d": 0.0,
+   "pct": 0.0,
+   "z": 0.0,
+   "atr_period": "W1",
+   "env": {
+    "MN": "下降",
+    "W1": "下降",
+    "D1": "震荡",
+    "main": "下降"
+   },
+   "signal": {
+    "state": "待确认",
+    "pattern": "Pinbar(标准)",
+    "source": "书",
+    "direction": "顺向",
+    "rr": 3.9695559188400718
+   },
+   "score": {
+    "S_MN": 91.0,
+    "S_W1": 81.10000000000001,
+    "S_D1": 79.0,
+    "bonus": 8,
+    "total": 92.535,
+    "pa": 80.0,
+    "action": 81.64075,
+    "rank": 3
+   },
+   "flags": [
+    "确认突破↑",
+    "假突破(收回区内)"
+   ]
+  },
+  {
+   "code": "EUR/NZD",
+   "grade": "B",
+   "key_zone": {
+    "low": 2.00039005279541,
+    "high": 2.031019926071167,
+    "stars": 5,
+    "tests": 3,
+    "last_test": "2026-06-30",
+    "polarity": "无"
+   },
+   "price": 2.0025999546051025,
+   "d": 0.0,
+   "pct": 0.0,
+   "z": 0.0,
+   "atr_period": "MN",
+   "env": {
+    "MN": "震荡",
+    "W1": "上升",
+    "D1": "上升",
+    "main": "上升"
+   },
+   "signal": {
+    "state": "待确认",
+    "pattern": "刺破线",
+    "source": "书(量化阈值=本系统口径)",
+    "direction": "顺向",
+    "rr": 5.04666154998265
+   },
+   "score": {
+    "S_MN": 87.4,
+    "S_W1": 90.25,
+    "S_D1": 82.89999999999999,
+    "bonus": 8,
+    "total": 95.2725,
+    "pa": 80.0,
+    "action": 82.872625,
+    "rank": 1
+   },
+   "flags": [
+    "确认突破↑"
+   ]
+  },
+  {
+   "code": "GBP/AUD",
+   "grade": "B",
+   "key_zone": {
+    "low": 1.9564499855041504,
+    "high": 1.9698599576950073,
+    "stars": 4,
+    "tests": 4,
+    "last_test": "2025-02-14",
+    "polarity": "无"
+   },
+   "price": 1.9769999980926514,
+   "d": 0.007140040397644043,
+   "pct": 0.36115530624848424,
+   "z": 0.298336208074322,
+   "atr_period": "W1",
+   "env": {
+    "MN": "震荡",
+    "W1": "震荡",
+    "D1": "上升",
+    "main": "震荡"
+   },
+   "signal": {
+    "state": "待确认",
+    "pattern": "Pinbar(标准)",
+    "source": "书",
+    "direction": "方向不明确",
+    "rr": 3.171009688021514
+   },
+   "score": {
+    "S_MN": 89.5,
+    "S_W1": 82.9,
+    "S_D1": 73.14999999999999,
+    "bonus": 8,
+    "total": 91.10249999999999,
+    "pa": 62.5,
+    "action": 80.996125,
+    "rank": 8
+   },
+   "flags": [
+    "确认突破↑"
+   ]
+  },
+  {
+   "code": "GBP/NZD",
+   "grade": "B",
+   "key_zone": {
+    "low": 2.3343698978424072,
+    "high": 2.3545498847961426,
+    "stars": 5,
+    "tests": 3,
+    "last_test": "2026-07-31",
+    "polarity": "无"
+   },
+   "price": 2.3994500637054443,
+   "d": 0.04490017890930176,
+   "pct": 1.8712695708266964,
+   "z": 0.7441988730392292,
+   "atr_period": "MN",
+   "env": {
+    "MN": "上升",
+    "W1": "上升",
+    "D1": "上升",
+    "main": "上升"
+   },
+   "signal": {
+    "state": "无信号",
+    "pattern": null,
+    "source": null,
+    "direction": null,
+    "rr": 0
+   },
+   "score": {
+    "S_MN": 80.94999999999999,
+    "S_W1": 76.6,
+    "S_D1": 78.1,
+    "bonus": 8,
+    "total": 86.71499999999999,
+    "pa": 0,
+    "action": 0,
+    "rank": 0
+   },
+   "flags": [
+    "确认突破↑",
+    "确认突破↑"
+   ]
+  },
+  {
+   "code": "EUR/CAD",
+   "grade": "B",
+   "key_zone": {
+    "low": 1.5565573641232082,
+    "high": 1.5652425817080906,
+    "stars": 4,
+    "tests": 1,
+    "last_test": "2026-03-31",
+    "polarity": "无"
+   },
+   "price": 1.5560100078582764,
+   "d": 0.0005473562649318531,
+   "pct": 0.03517691159873999,
+   "z": 0.018906478493454823,
+   "atr_period": "MN",
+   "env": {
+    "MN": "震荡",
+    "W1": "下降",
+    "D1": "下降",
+    "main": "下降"
+   },
+   "signal": {
+    "state": "已失效",
+    "pattern": "Pinbar(标准)",
+    "source": "书",
+    "direction": "顺向",
+    "rr": 4.130817970579183
+   },
+   "score": {
+    "S_MN": 72.85,
+    "S_W1": 92.80000000000001,
+    "S_D1": 85.6,
+    "bonus": 8,
+    "total": 91.02000000000001,
+    "pa": 80.0,
+    "action": 65.959,
+    "rank": 0
+   },
+   "flags": [
+    "确认跌破↓",
+    "确认跌破↓",
+    "疑似跌破↓",
+    "确认跌破↓"
+   ]
+  },
+  {
+   "code": "GBP/CAD",
+   "grade": "B",
+   "key_zone": {
+    "low": 1.8552600145339966,
+    "high": 1.8675800561904907,
+    "stars": 4,
+    "tests": 6,
+    "last_test": "2026-10-30",
+    "polarity": "无"
+   },
+   "price": 1.8644700050354004,
+   "d": 0.0,
+   "pct": 0.0,
+   "z": 0.0,
+   "atr_period": "W1",
+   "env": {
+    "MN": "上升",
+    "W1": "震荡",
+    "D1": "下降",
+    "main": "震荡"
+   },
+   "signal": {
+    "state": "待确认",
+    "pattern": "Pinbar(标准)",
+    "source": "书",
+    "direction": "逆向",
+    "rr": 2.939937354551359
+   },
+   "score": {
+    "S_MN": 85.60000000000001,
+    "S_W1": 88.0,
+    "S_D1": 85.6,
+    "bonus": 8,
+    "total": 94.44,
+    "pa": 65.0,
+    "action": 81.99747795459466,
+    "rank": 4
+   },
+   "flags": [
+    "确认跌破↓",
+    "确认跌破↓"
+   ]
+  },
+  {
+   "code": "GBP/CHF",
+   "grade": "B",
+   "key_zone": {
+    "low": 1.1086000204086304,
+    "high": 1.1175199747085571,
+    "stars": 4,
+    "tests": 7,
+    "last_test": "2026-11-20",
+    "polarity": "无"
+   },
+   "price": 1.1136399507522583,
+   "d": 0.0,
+   "pct": 0.0,
+   "z": 0.0,
+   "atr_period": "W1",
+   "env": {
+    "MN": "震荡",
+    "W1": "上升",
+    "D1": "下降",
+    "main": "上升"
+   },
+   "signal": {
+    "state": "待确认",
+    "pattern": "刺破线",
+    "source": "书(量化阈值=本系统口径)",
+    "direction": "逆向",
+    "rr": 3.0931960351262155
+   },
+   "score": {
+    "S_MN": 80.64999999999999,
+    "S_W1": 86.5,
+    "S_D1": 72.1,
+    "bonus": 8,
+    "total": 88.56,
+    "pa": 65.0,
+    "action": 79.852,
+    "rank": 0
+   },
+   "flags": []
+  },
+  {
+   "code": "CAD/CHF",
+   "grade": "B",
+   "key_zone": {
+    "low": 0.5909321567841939,
+    "high": 0.5950078704527446,
+    "stars": 5,
+    "tests": 1,
+    "last_test": "2026-10-31",
+    "polarity": "无"
+   },
+   "price": 0.5972399711608887,
+   "d": 0.002232100708144058,
+   "pct": 0.37373598820008636,
+   "z": 0.1642976584960453,
+   "atr_period": "MN",
+   "env": {
+    "MN": "上升",
+    "W1": "上升",
+    "D1": "上升",
+    "main": "上升"
+   },
+   "signal": {
+    "state": "待确认",
+    "pattern": "Pinbar(勉强)",
+    "source": "书",
+    "direction": "顺向",
+    "rr": 6.149854436977754
+   },
+   "score": {
+    "S_MN": 76.9,
+    "S_W1": 80.5,
+    "S_D1": 71.2,
+    "bonus": 8,
+    "total": 84.735,
+    "pa": 80.0,
+    "action": 78.13075,
+    "rank": 0
+   },
+   "flags": [
+    "确认突破↑",
+    "确认突破↑"
+   ]
+  },
+  {
+   "code": "AUD/CAD",
+   "grade": "B",
+   "key_zone": {
+    "low": 0.9376500248908997,
+    "high": 0.9460049867630005,
+    "stars": 4,
+    "tests": 2,
+    "last_test": "2026-03-13",
+    "polarity": "无"
+   },
+   "price": 0.9430400133132935,
+   "d": 0.0,
+   "pct": 0.0,
+   "z": 0.0,
+   "atr_period": "W1",
+   "env": {
+    "MN": "上升",
+    "W1": "上升",
+    "D1": "下降",
+    "main": "上升"
+   },
+   "signal": {
+    "state": "待确认",
+    "pattern": "Pinbar(标准)",
+    "source": "书",
+    "direction": "逆向",
+    "rr": 4.117840239077966
+   },
+   "score": {
+    "S_MN": 87.7,
+    "S_W1": 80.8,
+    "S_D1": 80.19999999999999,
+    "bonus": 8,
+    "total": 91.41,
+    "pa": 65.0,
+    "action": 81.1345,
+    "rank": 7
+   },
+   "flags": [
+    "确认跌破↓",
+    "确认跌破↓"
+   ]
+  },
+  {
+   "code": "NZD/CAD",
+   "grade": "B",
+   "key_zone": {
+    "low": 0.7625700235366821,
+    "high": 0.7787950038909912,
+    "stars": 4,
+    "tests": 2,
+    "last_test": "2024-12-31",
+    "polarity": "无"
+   },
+   "price": 0.7767699956893921,
+   "d": 0.0,
+   "pct": 0.0,
+   "z": 0.0,
+   "atr_period": "MN",
+   "env": {
+    "MN": "上升",
+    "W1": "下降",
+    "D1": "下降",
+    "main": "下降"
+   },
+   "signal": {
+    "state": "待确认",
+    "pattern": "Pinbar(标准)",
+    "source": "书",
+    "direction": "逆向",
+    "rr": 0
+   },
+   "score": {
+    "S_MN": 78.1,
+    "S_W1": 95.2,
+    "S_D1": 84.1,
+    "bonus": 8,
+    "total": 64,
+    "pa": 45.0,
+    "action": 0,
+    "rank": 0
+   },
+   "flags": [
+    "假突破(收回区内)",
+    "确认跌破↓",
+    "确认跌破↓",
+    "确认跌破↓",
+    "确认跌破↓"
+   ]
+  },
+  {
+   "code": "AUD/CHF",
+   "grade": "B",
+   "key_zone": {
+    "low": 0.5547000169754028,
+    "high": 0.5615000128746033,
+    "stars": 5,
+    "tests": 7,
+    "last_test": "2026-07-03",
+    "polarity": "无"
+   },
+   "price": 0.563260018825531,
+   "d": 0.0017600059509277344,
+   "pct": 0.3124677577147356,
+   "z": 0.16923838387725518,
+   "atr_period": "W1",
+   "env": {
+    "MN": "上升",
+    "W1": "震荡",
+    "D1": "震荡",
+    "main": "震荡"
+   },
+   "signal": {
+    "state": "无信号",
+    "pattern": null,
+    "source": null,
+    "direction": null,
+    "rr": 0.37501478919915615
+   },
+   "score": {
+    "S_MN": 86.2,
+    "S_W1": 79.6,
+    "S_D1": 84.4,
+    "bonus": 8,
+    "total": 91.44,
+    "pa": 0,
+    "action": 0,
+    "rank": 0
+   },
+   "flags": [
+    "假突破(收回区内)",
+    "确认跌破↓"
+   ]
+  },
+  {
+   "code": "NZD/CHF",
+   "grade": "B",
+   "key_zone": {
+    "low": 0.46340999007225037,
+    "high": 0.47071000933647156,
+    "stars": 5,
+    "tests": 3,
+    "last_test": "2026-05-31",
+    "polarity": "无"
+   },
+   "price": 0.4639900028705597,
+   "d": 0.0,
+   "pct": 0.0,
+   "z": 0.0,
+   "atr_period": "MN",
+   "env": {
+    "MN": "上升",
+    "W1": "下降",
+    "D1": "震荡",
+    "main": "下降"
+   },
+   "signal": {
+    "state": "待确认",
+    "pattern": "Pinbar(标准)",
+    "source": "书",
+    "direction": "逆向",
+    "rr": 6.616053057096567
+   },
+   "score": {
+    "S_MN": 81.7,
+    "S_W1": 93.7,
+    "S_D1": 78.4,
+    "bonus": 8,
+    "total": 64,
+    "pa": 65.0,
+    "action": 68.8,
+    "rank": 0
+   },
+   "flags": [
+    "确认跌破↓",
+    "确认跌破↓",
+    "疑似跌破↓"
+   ]
+  },
+  {
+   "code": "510300",
+   "grade": "D",
+   "key_zone": null,
+   "price": 0,
+   "d": 0,
+   "pct": 0,
+   "z": null,
+   "atr_period": "-",
+   "env": {},
+   "signal": {
+    "state": "无信号",
+    "pattern": null,
+    "source": null,
+    "direction": null,
+    "rr": 0
+   },
+   "score": {
+    "S_MN": 0,
+    "S_W1": 0,
+    "S_D1": 0,
+    "bonus": 0,
+    "total": 0,
+    "pa": 0,
+    "action": 0,
+    "rank": 0
+   },
+   "flags": [
+    "无法确认"
+   ]
+  },
+  {
+   "code": "510500",
+   "grade": "D",
+   "key_zone": null,
+   "price": 0,
+   "d": 0,
+   "pct": 0,
+   "z": null,
+   "atr_period": "-",
+   "env": {},
+   "signal": {
+    "state": "无信号",
+    "pattern": null,
+    "source": null,
+    "direction": null,
+    "rr": 0
+   },
+   "score": {
+    "S_MN": 0,
+    "S_W1": 0,
+    "S_D1": 0,
+    "bonus": 0,
+    "total": 0,
+    "pa": 0,
+    "action": 0,
+    "rank": 0
+   },
+   "flags": [
+    "无法确认"
+   ]
+  },
+  {
+   "code": "510050",
+   "grade": "D",
+   "key_zone": null,
+   "price": 0,
+   "d": 0,
+   "pct": 0,
+   "z": null,
+   "atr_period": "-",
+   "env": {},
+   "signal": {
+    "state": "无信号",
+    "pattern": null,
+    "source": null,
+    "direction": null,
+    "rr": 0
+   },
+   "score": {
+    "S_MN": 0,
+    "S_W1": 0,
+    "S_D1": 0,
+    "bonus": 0,
+    "total": 0,
+    "pa": 0,
+    "action": 0,
+    "rank": 0
+   },
+   "flags": [
+    "无法确认"
+   ]
+  },
+  {
+   "code": "159915",
+   "grade": "D",
+   "key_zone": null,
+   "price": 0,
+   "d": 0,
+   "pct": 0,
+   "z": null,
+   "atr_period": "-",
+   "env": {},
+   "signal": {
+    "state": "无信号",
+    "pattern": null,
+    "source": null,
+    "direction": null,
+    "rr": 0
+   },
+   "score": {
+    "S_MN": 0,
+    "S_W1": 0,
+    "S_D1": 0,
+    "bonus": 0,
+    "total": 0,
+    "pa": 0,
+    "action": 0,
+    "rank": 0
+   },
+   "flags": [
+    "无法确认"
+   ]
+  },
+  {
+   "code": "588000",
+   "grade": "B",
+   "key_zone": {
+    "low": 1.43,
+    "high": 1.48,
+    "stars": 4,
+    "tests": 2,
+    "last_test": "2026-02-06",
+    "polarity": "无"
+   },
+   "price": 1.47,
+   "d": 0.0,
+   "pct": 0.0,
+   "z": 0.0,
+   "atr_period": "W1",
+   "env": {
+    "MN": "震荡",
+    "W1": "下降",
+    "D1": "震荡",
+    "main": "下降"
+   },
+   "signal": {
+    "state": "待确认",
+    "pattern": "Pinbar(勉强)",
+    "source": "书",
+    "direction": "顺向",
+    "rr": 2.307370218861481
+   },
+   "score": {
+    "S_MN": 85.3,
+    "S_W1": 83.19999999999999,
+    "S_D1": 83.5,
+    "bonus": 0,
+    "total": 84.115,
+    "pa": 70.0,
+    "action": 72.079835157179,
+    "rank": 1
+   },
+   "flags": [
+    "疑似跌破↓",
+    "确认突破↑"
+   ]
+  },
+  {
+   "code": "512100",
+   "grade": "B",
+   "key_zone": {
+    "low": 2.55,
+    "high": 2.619,
+    "stars": 4,
+    "tests": 4,
+    "last_test": "2025-03-21",
+    "polarity": "无"
+   },
+   "price": 2.518,
+   "d": 0.03200000000000003,
+   "pct": 1.270849880857825,
+   "z": 0.1671018276762404,
+   "atr_period": "W1",
+   "env": {
+    "MN": "震荡",
+    "W1": "震荡",
+    "D1": "上升",
+    "main": "震荡"
+   },
+   "signal": {
+    "state": "待确认",
+    "pattern": "Pinbar(标准)",
+    "source": "书",
+    "direction": "方向不明确",
+    "rr": 1.1193909008812686
+   },
+   "score": {
+    "S_MN": 84.39999999999999,
+    "S_W1": 84.7,
+    "S_D1": 76.9,
+    "bonus": 8,
+    "total": 90.63,
+    "pa": 42.5,
+    "action": 0,
+    "rank": 0
+   },
+   "flags": [
+    "确认跌破↓",
+    "疑似跌破↓"
+   ]
+  },
+  {
+   "code": "510880",
+   "grade": "D",
+   "key_zone": null,
+   "price": 0,
+   "d": 0,
+   "pct": 0,
+   "z": null,
+   "atr_period": "-",
+   "env": {},
+   "signal": {
+    "state": "无信号",
+    "pattern": null,
+    "source": null,
+    "direction": null,
+    "rr": 0
+   },
+   "score": {
+    "S_MN": 0,
+    "S_W1": 0,
+    "S_D1": 0,
+    "bonus": 0,
+    "total": 0,
+    "pa": 0,
+    "action": 0,
+    "rank": 0
+   },
+   "flags": [
+    "无法确认"
+   ]
+  },
+  {
+   "code": "512890",
+   "grade": "D",
+   "key_zone": null,
+   "price": 0,
+   "d": 0,
+   "pct": 0,
+   "z": null,
+   "atr_period": "-",
+   "env": {},
+   "signal": {
+    "state": "无信号",
+    "pattern": null,
+    "source": null,
+    "direction": null,
+    "rr": 0
+   },
+   "score": {
+    "S_MN": 0,
+    "S_W1": 0,
+    "S_D1": 0,
+    "bonus": 0,
+    "total": 0,
+    "pa": 0,
+    "action": 0,
+    "rank": 0
+   },
+   "flags": [
+    "无法确认"
+   ]
+  },
+  {
+   "code": "159949",
+   "grade": "D",
+   "key_zone": null,
+   "price": 0,
+   "d": 0,
+   "pct": 0,
+   "z": null,
+   "atr_period": "-",
+   "env": {},
+   "signal": {
+    "state": "无信号",
+    "pattern": null,
+    "source": null,
+    "direction": null,
+    "rr": 0
+   },
+   "score": {
+    "S_MN": 0,
+    "S_W1": 0,
+    "S_D1": 0,
+    "bonus": 0,
+    "total": 0,
+    "pa": 0,
+    "action": 0,
+    "rank": 0
+   },
+   "flags": [
+    "无法确认"
+   ]
+  },
+  {
+   "code": "512480",
+   "grade": "D",
+   "key_zone": null,
+   "price": 0,
+   "d": 0,
+   "pct": 0,
+   "z": null,
+   "atr_period": "-",
+   "env": {},
+   "signal": {
+    "state": "无信号",
+    "pattern": null,
+    "source": null,
+    "direction": null,
+    "rr": 0
+   },
+   "score": {
+    "S_MN": 0,
+    "S_W1": 0,
+    "S_D1": 0,
+    "bonus": 0,
+    "total": 0,
+    "pa": 0,
+    "action": 0,
+    "rank": 0
+   },
+   "flags": [
+    "无法确认"
+   ]
+  },
+  {
+   "code": "512720",
+   "grade": "D",
+   "key_zone": null,
+   "price": 0,
+   "d": 0,
+   "pct": 0,
+   "z": null,
+   "atr_period": "-",
+   "env": {},
+   "signal": {
+    "state": "无信号",
+    "pattern": null,
+    "source": null,
+    "direction": null,
+    "rr": 0
+   },
+   "score": {
+    "S_MN": 0,
+    "S_W1": 0,
+    "S_D1": 0,
+    "bonus": 0,
+    "total": 0,
+    "pa": 0,
+    "action": 0,
+    "rank": 0
+   },
+   "flags": [
+    "无法确认"
+   ]
+  },
+  {
+   "code": "512690",
+   "grade": "D",
+   "key_zone": null,
+   "price": 0,
+   "d": 0,
+   "pct": 0,
+   "z": null,
+   "atr_period": "-",
+   "env": {},
+   "signal": {
+    "state": "无信号",
+    "pattern": null,
+    "source": null,
+    "direction": null,
+    "rr": 0
+   },
+   "score": {
+    "S_MN": 0,
+    "S_W1": 0,
+    "S_D1": 0,
+    "bonus": 0,
+    "total": 0,
+    "pa": 0,
+    "action": 0,
+    "rank": 0
+   },
+   "flags": [
+    "无法确认"
+   ]
+  },
+  {
+   "code": "512010",
+   "grade": "D",
+   "key_zone": null,
+   "price": 0,
+   "d": 0,
+   "pct": 0,
+   "z": null,
+   "atr_period": "-",
+   "env": {},
+   "signal": {
+    "state": "无信号",
+    "pattern": null,
+    "source": null,
+    "direction": null,
+    "rr": 0
+   },
+   "score": {
+    "S_MN": 0,
+    "S_W1": 0,
+    "S_D1": 0,
+    "bonus": 0,
+    "total": 0,
+    "pa": 0,
+    "action": 0,
+    "rank": 0
+   },
+   "flags": [
+    "无法确认"
+   ]
+  },
+  {
+   "code": "512170",
+   "grade": "D",
+   "key_zone": null,
+   "price": 0,
+   "d": 0,
+   "pct": 0,
+   "z": null,
+   "atr_period": "-",
+   "env": {},
+   "signal": {
+    "state": "无信号",
+    "pattern": null,
+    "source": null,
+    "direction": null,
+    "rr": 0
+   },
+   "score": {
+    "S_MN": 0,
+    "S_W1": 0,
+    "S_D1": 0,
+    "bonus": 0,
+    "total": 0,
+    "pa": 0,
+    "action": 0,
+    "rank": 0
+   },
+   "flags": [
+    "无法确认"
+   ]
+  },
+  {
+   "code": "515030",
+   "grade": "D",
+   "key_zone": null,
+   "price": 0,
+   "d": 0,
+   "pct": 0,
+   "z": null,
+   "atr_period": "-",
+   "env": {},
+   "signal": {
+    "state": "无信号",
+    "pattern": null,
+    "source": null,
+    "direction": null,
+    "rr": 0
+   },
+   "score": {
+    "S_MN": 0,
+    "S_W1": 0,
+    "S_D1": 0,
+    "bonus": 0,
+    "total": 0,
+    "pa": 0,
+    "action": 0,
+    "rank": 0
+   },
+   "flags": [
+    "无法确认"
+   ]
+  },
+  {
+   "code": "515790",
+   "grade": "D",
+   "key_zone": null,
+   "price": 0,
+   "d": 0,
+   "pct": 0,
+   "z": null,
+   "atr_period": "-",
+   "env": {},
+   "signal": {
+    "state": "无信号",
+    "pattern": null,
+    "source": null,
+    "direction": null,
+    "rr": 0
+   },
+   "score": {
+    "S_MN": 0,
+    "S_W1": 0,
+    "S_D1": 0,
+    "bonus": 0,
+    "total": 0,
+    "pa": 0,
+    "action": 0,
+    "rank": 0
+   },
+   "flags": [
+    "无法确认"
+   ]
+  },
+  {
+   "code": "512660",
+   "grade": "D",
+   "key_zone": null,
+   "price": 0,
+   "d": 0,
+   "pct": 0,
+   "z": null,
+   "atr_period": "-",
+   "env": {},
+   "signal": {
+    "state": "无信号",
+    "pattern": null,
+    "source": null,
+    "direction": null,
+    "rr": 0
+   },
+   "score": {
+    "S_MN": 0,
+    "S_W1": 0,
+    "S_D1": 0,
+    "bonus": 0,
+    "total": 0,
+    "pa": 0,
+    "action": 0,
+    "rank": 0
+   },
+   "flags": [
+    "无法确认"
+   ]
+  },
+  {
+   "code": "512800",
+   "grade": "D",
+   "key_zone": null,
+   "price": 0,
+   "d": 0,
+   "pct": 0,
+   "z": null,
+   "atr_period": "-",
+   "env": {},
+   "signal": {
+    "state": "无信号",
+    "pattern": null,
+    "source": null,
+    "direction": null,
+    "rr": 0
+   },
+   "score": {
+    "S_MN": 0,
+    "S_W1": 0,
+    "S_D1": 0,
+    "bonus": 0,
+    "total": 0,
+    "pa": 0,
+    "action": 0,
+    "rank": 0
+   },
+   "flags": [
+    "无法确认"
+   ]
+  },
+  {
+   "code": "512200",
+   "grade": "D",
+   "key_zone": null,
+   "price": 0,
+   "d": 0,
+   "pct": 0,
+   "z": null,
+   "atr_period": "-",
+   "env": {},
+   "signal": {
+    "state": "无信号",
+    "pattern": null,
+    "source": null,
+    "direction": null,
+    "rr": 0
+   },
+   "score": {
+    "S_MN": 0,
+    "S_W1": 0,
+    "S_D1": 0,
+    "bonus": 0,
+    "total": 0,
+    "pa": 0,
+    "action": 0,
+    "rank": 0
+   },
+   "flags": [
+    "无法确认"
+   ]
+  },
+  {
+   "code": "515220",
+   "grade": "D",
+   "key_zone": null,
+   "price": 0,
+   "d": 0,
+   "pct": 0,
+   "z": null,
+   "atr_period": "-",
+   "env": {},
+   "signal": {
+    "state": "无信号",
+    "pattern": null,
+    "source": null,
+    "direction": null,
+    "rr": 0
+   },
+   "score": {
+    "S_MN": 0,
+    "S_W1": 0,
+    "S_D1": 0,
+    "bonus": 0,
+    "total": 0,
+    "pa": 0,
+    "action": 0,
+    "rank": 0
+   },
+   "flags": [
+    "无法确认"
+   ]
+  },
+  {
+   "code": "513100",
+   "grade": "D",
+   "key_zone": null,
+   "price": 0,
+   "d": 0,
+   "pct": 0,
+   "z": null,
+   "atr_period": "-",
+   "env": {},
+   "signal": {
+    "state": "无信号",
+    "pattern": null,
+    "source": null,
+    "direction": null,
+    "rr": 0
+   },
+   "score": {
+    "S_MN": 0,
+    "S_W1": 0,
+    "S_D1": 0,
+    "bonus": 0,
+    "total": 0,
+    "pa": 0,
+    "action": 0,
+    "rank": 0
+   },
+   "flags": [
+    "无法确认"
+   ]
+  },
+  {
+   "code": "513500",
+   "grade": "D",
+   "key_zone": null,
+   "price": 0,
+   "d": 0,
+   "pct": 0,
+   "z": null,
+   "atr_period": "-",
+   "env": {},
+   "signal": {
+    "state": "无信号",
+    "pattern": null,
+    "source": null,
+    "direction": null,
+    "rr": 0
+   },
+   "score": {
+    "S_MN": 0,
+    "S_W1": 0,
+    "S_D1": 0,
+    "bonus": 0,
+    "total": 0,
+    "pa": 0,
+    "action": 0,
+    "rank": 0
+   },
+   "flags": [
+    "无法确认"
+   ]
+  },
+  {
+   "code": "513520",
+   "grade": "D",
+   "key_zone": null,
+   "price": 0,
+   "d": 0,
+   "pct": 0,
+   "z": null,
+   "atr_period": "-",
+   "env": {},
+   "signal": {
+    "state": "无信号",
+    "pattern": null,
+    "source": null,
+    "direction": null,
+    "rr": 0
+   },
+   "score": {
+    "S_MN": 0,
+    "S_W1": 0,
+    "S_D1": 0,
+    "bonus": 0,
+    "total": 0,
+    "pa": 0,
+    "action": 0,
+    "rank": 0
+   },
+   "flags": [
+    "无法确认"
+   ]
+  },
+  {
+   "code": "513030",
+   "grade": "D",
+   "key_zone": null,
+   "price": 0,
+   "d": 0,
+   "pct": 0,
+   "z": null,
+   "atr_period": "-",
+   "env": {},
+   "signal": {
+    "state": "无信号",
+    "pattern": null,
+    "source": null,
+    "direction": null,
+    "rr": 0
+   },
+   "score": {
+    "S_MN": 0,
+    "S_W1": 0,
+    "S_D1": 0,
+    "bonus": 0,
+    "total": 0,
+    "pa": 0,
+    "action": 0,
+    "rank": 0
+   },
+   "flags": [
+    "无法确认"
+   ]
+  }
+ ],
+ "alerts": [
+  {
+   "code": "DXY",
+   "level": "即时",
+   "reason": "关注评分 90；区 104.64–106.52（MN ★★★★）"
+  },
+  {
+   "code": "US10Y",
+   "level": "即时",
+   "reason": "关注评分 90；区 495.08–504.32（MN ★★★★）"
+  },
+  {
+   "code": "EUR/USD",
+   "level": "即时",
+   "reason": "关注评分 93；区 1.0889–1.0978（W1 ★★★★）"
+  },
+  {
+   "code": "GBP/USD",
+   "level": "即时",
+   "reason": "关注评分 86；区 1.3000–1.3048（W1 ★★★★）"
+  },
+  {
+   "code": "AUD/USD",
+   "level": "即时",
+   "reason": "关注评分 95；区 0.6576–0.6667（W1 ★★★★）"
+  },
+  {
+   "code": "NZD/USD",
+   "level": "即时",
+   "reason": "关注评分 96；区 0.5491–0.5628（MN ★★★★★）"
+  },
+  {
+   "code": "USD/JPY",
+   "level": "即时",
+   "reason": "关注评分 94；区 159.4380–161.9420（MN ★★★★★）"
+  },
+  {
+   "code": "USD/CHF",
+   "level": "即时",
+   "reason": "关注评分 83；区 0.8515–0.8591（MN ★★★★）"
+  },
+  {
+   "code": "USD/CAD",
+   "level": "即时",
+   "reason": "关注评分 93；区 1.4248–1.4299（W1 ★★★★）"
+  },
+  {
+   "code": "XAU/USD",
+   "level": "即时",
+   "reason": "关注评分 85；区 3,509.90–3,955.40（MN ★★★★★）"
+  },
+  {
+   "code": "XAG/USD",
+   "level": "即时",
+   "reason": "收盘确认突破/跌破★★★★及以上关键区；区 37.26–39.41（W1 ★★★★）"
+  },
+  {
+   "code": "WTI",
+   "level": "即时",
+   "reason": "关注评分 92；区 72.28–87.67（MN ★★★★★）"
+  },
+  {
+   "code": "BTC/USDT",
+   "level": "即时",
+   "reason": "关注评分 91；区 48,189.84–60,000.00（MN ★★★★★）"
+  },
+  {
+   "code": "ETH/USDT",
+   "level": "即时",
+   "reason": "关注评分 91；区 1,385.05–1,505.68（W1 ★★★★）"
+  },
+  {
+   "code": "EUR/GBP",
+   "level": "即时",
+   "reason": "关注评分 88；区 0.8340–0.8382（MN ★★★★）"
+  },
+  {
+   "code": "EUR/JPY",
+   "level": "即时",
+   "reason": "关注评分 97；区 174.8461–175.6359（W1 ★★★★）"
+  },
+  {
+   "code": "EUR/CHF",
+   "level": "即时",
+   "reason": "关注评分 90；区 0.9266–0.9337（W1 ★★★★）"
+  },
+  {
+   "code": "GBP/JPY",
+   "level": "即时",
+   "reason": "关注评分 95；区 209.5960–210.5210（W1 ★★★★）"
+  },
+  {
+   "code": "AUD/JPY",
+   "level": "即时",
+   "reason": "关注评分 83；区 104.4416–105.1294（W1 ★★★★）"
+  },
+  {
+   "code": "NZD/JPY",
+   "level": "即时",
+   "reason": "收盘确认突破/跌破★★★★及以上关键区；区 85.1700–87.8600（MN ★★★★）"
+  },
+  {
+   "code": "CAD/JPY",
+   "level": "即时",
+   "reason": "关注评分 89；区 111.5550–112.7510（W1 ★★★★★）"
+  },
+  {
+   "code": "CHF/JPY",
+   "level": "即时",
+   "reason": "关注评分 87；区 187.6000–189.0950（W1 ★★★★）"
+  },
+  {
+   "code": "AUD/NZD",
+   "level": "即时",
+   "reason": "关注评分 87；区 1.2120–1.2197（W1 ★★★★）"
+  },
+  {
+   "code": "EUR/AUD",
+   "level": "即时",
+   "reason": "关注评分 93；区 1.6379–1.6503（W1 ★★★★）"
+  },
+  {
+   "code": "EUR/NZD",
+   "level": "即时",
+   "reason": "关注评分 95；区 2.0004–2.0310（MN ★★★★★）"
+  },
+  {
+   "code": "GBP/AUD",
+   "level": "即时",
+   "reason": "关注评分 91；区 1.9564–1.9699（W1 ★★★★）"
+  },
+  {
+   "code": "GBP/NZD",
+   "level": "即时",
+   "reason": "关注评分 87；区 2.3344–2.3545（MN ★★★★★）"
+  },
+  {
+   "code": "EUR/CAD",
+   "level": "即时",
+   "reason": "关注评分 91；区 1.5566–1.5652（MN ★★★★）"
+  },
+  {
+   "code": "GBP/CAD",
+   "level": "即时",
+   "reason": "关注评分 94；区 1.8553–1.8676（W1 ★★★★）"
+  },
+  {
+   "code": "GBP/CHF",
+   "level": "即时",
+   "reason": "关注评分 89；区 1.1086–1.1175（W1 ★★★★）"
+  },
+  {
+   "code": "CAD/CHF",
+   "level": "即时",
+   "reason": "关注评分 85；区 0.5909–0.5950（MN ★★★★★）"
+  },
+  {
+   "code": "AUD/CAD",
+   "level": "即时",
+   "reason": "关注评分 91；区 0.9377–0.9460（W1 ★★★★）"
+  },
+  {
+   "code": "NZD/CAD",
+   "level": "即时",
+   "reason": "收盘确认突破/跌破★★★★及以上关键区；区 0.7626–0.7788（MN ★★★★）"
+  },
+  {
+   "code": "AUD/CHF",
+   "level": "即时",
+   "reason": "关注评分 91；区 0.5547–0.5615（W1 ★★★★★）"
+  },
+  {
+   "code": "NZD/CHF",
+   "level": "即时",
+   "reason": "收盘确认突破/跌破★★★★及以上关键区；区 0.4634–0.4707（MN ★★★★★）"
+  },
+  {
+   "code": "588000",
+   "level": "即时",
+   "reason": "关注评分 84；区 1.43–1.48（W1 ★★★★）"
+  },
+  {
+   "code": "512100",
+   "level": "即时",
+   "reason": "关注评分 91；区 2.55–2.62（W1 ★★★★）"
+  }
+ ]
+}
