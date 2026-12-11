@@ -117,34 +117,57 @@ def load_fred(series, scale=1.0):
     except Exception as e:
         return None, str(e)[:80]
 
-def load_etf(code, now):
-    import akshare as ak
-    try:
-        s = (now - dt.timedelta(days=365 * 12)).strftime("%Y%m%d")
-        e = now.strftime("%Y%m%d")
-        d = ak.fund_etf_hist_em(symbol=code, period="daily", start_date=s, end_date=e, adjust="qfq")
-        d = d.rename(columns={"日期":"date","开盘":"open","收盘":"close","最高":"high","最低":"low","成交量":"volume","成交额":"amount"})
-        d = d.set_index("date")
-        return _clean(d), None
-    except Exception as ex:
-        return None, str(ex)[:80]
+EM_FAIL = {"n": 0}
+UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/120 Safari/537.36"}
 
-def etf_premium(code, base_date):
-    """溢价率 = (场内收盘(不复权) - 单位净值)/单位净值；取净值日期与收盘同日。失败返回 None"""
+def load_etf(code, now):
+    """A股ETF取数链: 东方财富(前复权,重试+退避) -> 新浪(不复权) -> Yahoo(.SS/.SZ,不复权)。返回 (df, err, 源名)"""
+    import akshare as ak
+    errs = []
+    if EM_FAIL["n"] < 2:   # 连续2只全部失败则判定被限流，本次不再浪费时间
+        for k in range(3):
+            try:
+                s0 = (now - dt.timedelta(days=365 * 12)).strftime("%Y%m%d")
+                d = ak.fund_etf_hist_em(symbol=code, period="daily", start_date=s0, end_date=now.strftime("%Y%m%d"), adjust="qfq")
+                d = d.rename(columns={"日期":"date","开盘":"open","收盘":"close","最高":"high","最低":"low","成交量":"volume","成交额":"amount"}).set_index("date")
+                EM_FAIL["n"] = 0
+                return _clean(d), None, "东方财富(前复权)"
+            except Exception as ex:
+                errs.append("东财:" + str(ex)[:40]); time.sleep(3 * (k + 1))
+        EM_FAIL["n"] += 1
+    pre = "sh" if code.startswith(("5", "6")) else "sz"
+    try:
+        d = ak.fund_etf_hist_sina(symbol=pre + code)
+        d = d.rename(columns={"date":"date","open":"open","high":"high","low":"low","close":"close","volume":"volume"}).set_index("date")
+        d = _clean(d[["open","high","low","close","volume"]])
+        if len(d) > 100: return d, None, "新浪(不复权)"
+    except Exception as ex:
+        errs.append("新浪:" + str(ex)[:40])
+    df, err = load_yf(code + (".SS" if pre == "sh" else ".SZ"))
+    if df is not None: return df, None, "Yahoo(不复权)"
+    errs.append("Yahoo:" + str(err)[:40])
+    return None, "；".join(errs), None
+
+def etf_premium(code, df):
+    """溢价率=(场内收盘-单位净值)/单位净值，取净值日同日收盘。先天天基金，再AKShare，均失败返回None"""
+    import requests, re
+    try:
+        r = requests.get(f"https://fundgz.1234567.com.cn/js{code}.js", timeout=15, headers=UA)
+        j = json.loads(re.search(r"jsonpgz\((.*)\);", r.text).group(1))
+        nd = pd.Timestamp(j["jzrq"]); nav = float(j["dwjz"])
+        if nd in df.index: return (float(df.close.loc[nd]) - nav) / nav, str(nd.date())
+    except Exception:
+        pass
     try:
         import akshare as ak
-        nav = ak.fund_etf_fund_info_em(fund=code, start_date=(base_date - dt.timedelta(days=20)).strftime("%Y%m%d"),
-                                      end_date=base_date.strftime("%Y%m%d"))
+        base = df.index[-1]
+        nav = ak.fund_etf_fund_info_em(fund=code, start_date=(base - dt.timedelta(days=20)).strftime("%Y%m%d"), end_date=base.strftime("%Y%m%d"))
         nav = nav.dropna(subset=["单位净值"])
         nd = pd.to_datetime(nav["净值日期"].iloc[-1]).normalize()
-        px = ak.fund_etf_hist_em(symbol=code, period="daily", start_date=(nd - dt.timedelta(days=5)).strftime("%Y%m%d"),
-                                 end_date=nd.strftime("%Y%m%d"), adjust="")
-        px["日期"] = pd.to_datetime(px["日期"]).dt.normalize()
-        row = px[px["日期"] == nd]
-        if row.empty: return None
-        return (float(row["收盘"].iloc[-1]) - float(nav["单位净值"].iloc[-1])) / float(nav["单位净值"].iloc[-1]), str(nd.date())
+        if nd in df.index: return (float(df.close.loc[nd]) - float(nav["单位净值"].iloc[-1])) / float(nav["单位净值"].iloc[-1]), str(nd.date())
     except Exception:
-        return None
+        pass
+    return None
 
 def synth(seed, n=3800, end=None, base=100.0, vol=0.012):
     rng = np.random.default_rng(seed)
@@ -158,11 +181,14 @@ def synth(seed, n=3800, end=None, base=100.0, vol=0.012):
 
 # ───────────────────────── 基础计算 ─────────────────────────
 def trim_completed(df, kind, now):
-    """只保留已完成的日K。24h类: 丢弃日期>=UTC当日；cn: 丢弃日期>=Adelaide当日(17:45后保留当日)"""
-    utc_today = pd.Timestamp(now.astimezone(dt.timezone.utc).date())
+    """只保留已完成的日K。fx: 日期D的K线在 D+24h(UTC) 后完整；fut: 期货/指数/利率在 D 22:00 UTC(≈纽约收盘) 后完整；
+    cn: 丢弃日期>=Adelaide当日(17:45后保留当日)"""
+    nu = pd.Timestamp(now.astimezone(dt.timezone.utc).replace(tzinfo=None))
+    if kind == "fx":
+        return df[df.index + pd.Timedelta(days=1) <= nu]
+    if kind == "fut":
+        return df[df.index + pd.Timedelta(hours=22) <= nu]
     adl_today = pd.Timestamp(now.date())
-    if kind == "24h":
-        return df[df.index < utc_today]
     keep_today = now.hour * 60 + now.minute >= 17 * 60 + 45
     return df[df.index <= adl_today] if keep_today else df[df.index < adl_today]
 
@@ -253,8 +279,8 @@ def build_zones(df, tf, atr, sw, minn, win):
         if len(cur) < minn: return
         ps = [s["p"] for s in cur]
         zl, zh = min(ps), max(ps)
-        if zh - zl < 0.3 * atr:
-            pad = (0.3 * atr - (zh - zl)) / 2; zl -= pad; zh += pad
+        if zh - zl < 0.2 * atr:
+            pad = (0.2 * atr - (zh - zl)) / 2; zl -= pad; zh += pad
         reacts, recent = [], []
         for s in cur:
             i = s["i"]; seg = df.iloc[i + 1:i + 6]
@@ -272,7 +298,7 @@ def build_zones(df, tf, atr, sw, minn, win):
                           last_date=df.index[last_i], bars_since=n - 1 - last_i, react=float(np.mean(reacts)) if reacts else 0.0,
                           react_recent=max(recent) if recent else 0.0, methods=methods, atr=atr, stars=3.0, res=0))
     for p in pts:
-        if cur and p["p"] - cur[0]["p"] > 0.8 * atr:
+        if cur and p["p"] - cur[0]["p"] > 0.5 * atr:
             flush(); cur = []
         cur.append(p)
     flush()
@@ -719,7 +745,7 @@ def top_row(r):
     st = sig_status(r)
     ent = entry_text(r) if st != "无信号" else f"无信号，参考入场与 RR 仅供结构评估：{fmt(r, r['ref']['entry'])}"
     sdir = r["sig"]["direction"] if r.get("sig") and st != "无信号" else "—"
-    return [r["rank"], f"{esc(r['name'])}<br><small>{esc(r['code'])}</small>", esc(r["market"]), f"{r['base_date']}收盘<br><small>{esc(r['kou'])}</small>",
+    return [r["rank"], (esc(r['name']) + ("" if r['name'] == r['code'] else f"<br><small>{esc(r['code'])}</small>")), esc(r["market"]), f"{r['base_date']}收盘<br><small>{esc(r['kou'])}</small>",
             fmt(r, r["price"]), near, st, sdir, ent, fmt(r, stp), fmt(r, tgt), f"{rr:.2f}:1" + ("" if st != "无信号" else "（参考）"),
             f"{round(r['attn'])}", r["level"] + ("（低分高操作性）" if r.get("lowhigh") else "")]
 
@@ -865,31 +891,37 @@ def main():
             gaps.append((it["code"], "MN/W1/D1", "仅收盘价，无法计算ATR", "FRED收盘(仅披露)", "是", "是"))
             results.append(dict(code=it["code"], name=it["name"], market=it["market"], item=it, grade="C", excl="可信度不足（仅收盘价，无法计算 ATR）"))
             continue
-        df = trim_completed(df, "24h", now)
-        r = analyze(it, df, now, grade)
+        df = trim_completed(df, "fut" if it["market"] in ("商品", "指数", "利率") else "fx", now)
+        try:
+            r = analyze(it, df, now, grade)
+        except Exception as ex:
+            r = dict(code=it["code"], name=it["name"], market=it["market"], item=it, grade=grade, excl="计算异常：" + str(ex)[:60], base_date=str(df.index[-1].date()))
         r["kou"] = kou
         results.append(r)
         if not a.demo: time.sleep(.2)
     # —— A股池
     for code, name, cat, sec in ETF:
         item = dict(code=code, name=name, market="A股ETF", cat=cat, sector=sec, fam=None, kind="cn")
-        df, err, prem = None, None, None
+        df, err, prem, esrc = None, None, None, "DEMO"
         if a.demo:
             df = synth(int(code), end=pd.Timestamp(now.date()) - pd.Timedelta(days=1), base=2.0, vol=.014)
             df["amount"] = 8e7; prem = (0.01, today) if cat != "跨境" else (0.12 if code == "513100" else 0.02, today)
         else:
-            df, err = load_etf(code, now)
+            df, err, esrc = load_etf(code, now)
             if df is not None:
                 df = trim_completed(df, "cn", now)
-                prem = etf_premium(code, df.index[-1])
-            time.sleep(.3)
+                prem = etf_premium(code, df)
+            time.sleep(.5)
         status.append((code, "失败" if df is None else "成功", err or ""))
         if df is None:
             gaps.append((code, "MN/W1/D1", err or "无数据", "无", "是", "是"))
             results.append(dict(code=code, name=name, market="A股ETF", item=item, grade="D", excl="数据缺口：" + (err or "无数据"))); continue
         avg = float(df["amount"].tail(20).mean()) if "amount" in df else None
-        r = analyze(item, df, now, "B", premium=prem, avg_amt=avg)
-        r["kou"] = "东方财富场内前复权日线重采样(AKShare)" if not a.demo else "DEMO模拟"
+        try:
+            r = analyze(item, df, now, "B", premium=prem, avg_amt=avg)
+        except Exception as ex:
+            r = dict(code=code, name=name, market="A股ETF", item=item, grade="B", excl="计算异常：" + str(ex)[:60], base_date=str(df.index[-1].date()))
+        r["kou"] = (f"{esrc}场内日线重采样" if not a.demo else "DEMO模拟")
         results.append(r)
         if prem is None: gaps.append((code, "溢价", "净值/溢价无法确认", "无", "跨境类将被排除" if cat == "跨境" else "否", "否"))
     GL = [r for r in results if r["item"]["market"] != "A股ETF"]
