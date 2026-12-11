@@ -1,0 +1,36 @@
+name: radar-daily
+
+on:
+  schedule:
+    - cron: "30 22 * * *"   # UTC 22:30 = 阿德莱德 夏令时09:00 / 冬令时08:00（GitHub定时可能延迟几分钟到半小时）
+  workflow_dispatch:         # 允许在网页上手动点击运行
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Run radar
+        run: python radar.py --out reports/archive
+      - name: Publish pages
+        run: |
+          mkdir -p docs
+          cp reports/archive/radar_report_*.html docs/
+          latest=$(ls reports/archive/radar_report_*.html | sort | tail -1)
+          cp "$latest" docs/index.html
+      - name: Commit results
+        run: |
+          git config user.name "radar-bot"
+          git config user.email "radar-bot@users.noreply.github.com"
+          git add reports docs
+          git commit -m "radar $(date -u +%F)" || echo "nothing to commit"
+          git push
