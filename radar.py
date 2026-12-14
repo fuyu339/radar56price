@@ -117,6 +117,96 @@ def load_fred(series, scale=1.0):
     except Exception as e:
         return None, str(e)[:80]
 
+
+DATA_DIR = os.environ.get("RADAR_DATA", "data")
+for _it in G:   # Stooq 备用代码(尽力而为，失败不影响主流程)
+    if _it["market"] in ("外汇", "外汇交叉"): _it["stooq"] = _it["code"].replace("/", "").lower()
+    elif _it["code"] in ("XAU/USD", "XAG/USD"): _it["stooq"] = _it["code"].replace("/", "").lower()
+    elif _it["code"] == "WTI": _it["stooq"] = "cl.f"
+
+def load_stooq(sym):
+    import requests, io
+    try:
+        r = requests.get("https://stooq.com/q/d/l/", params={"s": sym, "i": "d"}, headers=UA, timeout=25)
+        t = r.text.strip()
+        if not t.lower().startswith("date"): return None, t[:40] or "空响应"
+        df = pd.read_csv(io.StringIO(t))
+        df.columns = [c.lower() for c in df.columns]
+        df = df.set_index("date")
+        keep = [c for c in ("open", "high", "low", "close", "volume") if c in df.columns]
+        df = _clean(df[keep].dropna(subset=["open", "high", "low", "close"]))
+        return (df, None) if len(df) > 100 else (None, "样本过少")
+    except Exception as e:
+        return None, str(e)[:60]
+
+def fetch_fresh(it):
+    try:
+        return _fetch_fresh(it)
+    except Exception as e:
+        return None, "", "取数异常:" + str(e)[:60]
+
+def _fetch_fresh(it):
+    """按源链取最新历史: 返回 (df, 源名, 错误)"""
+    s = it["src"]
+    if s == "yf":
+        df, err = load_yf(it["sym"], it["scale"])
+        if df is not None: return df, "Yahoo", None
+        if it.get("stooq"):
+            d2, e2 = load_stooq(it["stooq"])
+            if d2 is not None: return d2, "Stooq", None
+            err = f"{err}；Stooq:{e2}"
+        return None, "", err
+    if s == "binance":
+        df, err = load_binance(it["sym"])
+        if df is not None: return df, "Binance", None
+        d2, e2 = load_yf(it["sym"].replace("USDT", "-USD"))
+        if d2 is not None: return d2, "Yahoo(" + it["sym"].replace("USDT", "-USD") + ")", None
+        return None, "", f"{err}；Yahoo:{e2}"
+    if s == "fred":
+        df, err = load_fred(it["sym"], it["scale"])
+        return df, "FRED", err
+    return None, "", "无免费官方源"
+
+def _cname(code): return code.replace("/", "_").replace(" ", "")
+
+def cache_load(code):
+    p = os.path.join(DATA_DIR, "daily", _cname(code) + ".csv")
+    try:
+        if os.path.exists(p):
+            df = pd.read_csv(p, index_col=0, parse_dates=True)
+            df.index = pd.to_datetime(df.index).normalize()
+            return df if len(df) else None
+    except Exception:
+        pass
+    return None
+
+def cache_save(code, df):
+    """保存日线，并另存由日线重采样的周线、月线(供以后调用；最后一根可能未完成)"""
+    try:
+        os.makedirs(os.path.join(DATA_DIR, "daily"), exist_ok=True)
+        df.tail(4500).to_csv(os.path.join(DATA_DIR, "daily", _cname(code) + ".csv"), float_format="%.6g")
+        if "open" in df.columns:
+            for sub, rule in (("weekly", "W-FRI"), ("monthly", "ME")):
+                os.makedirs(os.path.join(DATA_DIR, sub), exist_ok=True)
+                resample(df, rule).to_csv(os.path.join(DATA_DIR, sub, _cname(code) + ".csv"), float_format="%.6g")
+    except Exception as e:
+        print("[radar] 缓存写入失败", code, str(e)[:60])
+
+def combine(cached, fresh):
+    """新数据覆盖缓存中的重叠日期，保留更早的缓存历史。口径明显不一致时避免拼接"""
+    if fresh is None and cached is None: return None, None, "无数据且无缓存"
+    if fresh is None: return cached, "cache", None
+    if cached is None: return fresh, "fresh", None
+    ov = fresh.index.intersection(cached.index)[-30:]
+    if len(ov) >= 5 and "close" in cached.columns and "close" in fresh.columns:
+        ratio = float(np.median(fresh.loc[ov, "close"].values / cached.loc[ov, "close"].values))
+        if abs(ratio - 1) > 0.02:
+            if len(fresh) >= 0.8 * len(cached): return fresh, "fresh", "口径变化，缓存已重建"
+            return cached, "cache", "新数据口径与缓存不一致，沿用缓存"
+    both = pd.concat([cached, fresh])
+    both = both[~both.index.duplicated(keep="last")].sort_index()
+    return both, "fresh", None
+
 EM_FAIL = {"n": 0}
 UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/120 Safari/537.36"}
 
@@ -184,6 +274,7 @@ def trim_completed(df, kind, now):
     """只保留已完成的日K。fx: 日期D的K线在 D+24h(UTC) 后完整；fut: 期货/指数/利率在 D 22:00 UTC(≈纽约收盘) 后完整；
     cn: 丢弃日期>=Adelaide当日(17:45后保留当日)"""
     nu = pd.Timestamp(now.astimezone(dt.timezone.utc).replace(tzinfo=None))
+    if kind in ("fx", "fut"): df = df[df.index.weekday < 5]
     if kind == "fx":
         return df[df.index + pd.Timedelta(days=1) <= nu]
     if kind == "fut":
@@ -517,11 +608,14 @@ def signal_scan(TF, near_zone, direction, allz, env_dirs):
 # ───────────────────────── 单品种分析 ─────────────────────────
 MINS = {"MN": 24, "W1": 52, "D1": 60}
 
-def analyze(item, daily, now, grade, premium=None, avg_amt=None):
+def analyze(item, daily, now, grade, premium=None, avg_amt=None, wm=None):
     r = dict(code=item["code"], name=item["name"], market=item["market"], grade=grade, item=item)
     last_d = daily.index[-1]
     r["base_date"] = str(last_d.date())
-    w, wf, m, mf = split_completed(daily, last_d)
+    if wm is not None:   # 原生周/月线（已剔除未完成K线）
+        w, m = wm; wf = mf = None
+    else:
+        w, wf, m, mf = split_completed(daily, last_d)
     TF = {"MN": dict(df=m), "W1": dict(df=w), "D1": dict(df=daily)}
     for k, v in TF.items():
         if len(v["df"]) < MINS[k]:
@@ -660,6 +754,7 @@ def fmt(r, v):
     if v is None: return "无法确认"
     it = r["item"]
     if it["market"] in ("外汇", "外汇交叉"): return f"{v:.4f}"
+    if it["market"] == "A股ETF": return f"{v:.3f}"
     return f"{v:,.2f}"
 def stars(s):
     return {5: "★★★★★", 4: "★★★★", 3.5: "★★★☆", 3: "★★★", 2: "★★", 1: "★"}.get(s, f"{s}")
@@ -850,6 +945,30 @@ def consolidation_flags(code, cur, hist):
         if "确认突破" in " ".join(s.get("flags", [])) or "确认跌破" in " ".join(s.get("flags", [])): return False
     return cur["z"] <= 1
 
+
+def fx_triangle(results):
+    """外汇三角一致性：由 A/USD、USD/B 推算交叉盘隐含价，与交叉盘自身收盘比较。
+    某币种相关交叉盘多数偏差>0.3% -> 判定该币种的直盘数据可疑"""
+    px = {r["code"]: r["price"] for r in results if r.get("price") and r["item"]["market"] in ("外汇", "外汇交叉")}
+    def v(c):
+        if c == "USD": return 1.0
+        if f"{c}/USD" in px: return px[f"{c}/USD"]
+        if f"USD/{c}" in px: return 1 / px[f"USD/{c}"]
+        return None
+    rows = []
+    for code, p in px.items():
+        a, b = code.split("/")
+        if "USD" in (a, b): continue
+        va, vb = v(a), v(b)
+        if va is None or vb is None: continue
+        imp = va / vb
+        rows.append((code, p, imp, (p / imp - 1) * 100))
+    legs = {}
+    for code, p, imp, dev in rows:
+        for c in code.split("/"): legs.setdefault(c, []).append(abs(dev) > 0.3)
+    flagged = [c for c, l in legs.items() if len(l) >= 3 and sum(l) >= 0.6 * len(l)]
+    return rows, flagged
+
 # ───────────────────────── 主流程 ─────────────────────────
 def main():
     ap = argparse.ArgumentParser()
@@ -867,22 +986,30 @@ def main():
     results, status, gaps = [], [], []
     seed = 0
     # —— 全球池
+    health = []
     for it in G:
         seed += 1
-        grade, kou = "B", "Yahoo日线重采样"
-        df, err, note = None, None, it.get("note", "")
+        grade, kou, mode, err = "B", "", "fresh", None
+        note = it.get("note", "")
+        lbl = "DEMO"
         if a.demo:
             end = pd.Timestamp(now.date()) - pd.Timedelta(days=1)
             base = {"外汇": 1.1, "外汇交叉": 1.3}.get(it["market"], 100.0)
             df = synth(seed, end=end, base=base); kou = "DEMO模拟"
             if it["code"] in ("LME-CU", "US2Y"): df, err = None, "demo: 无源"
-        elif it["src"] == "yf": df, err = load_yf(it["sym"], it["scale"])
-        elif it["src"] == "binance": df, err = load_binance(it["sym"]); grade = "A"; kou = "Binance UTC日线重采样"
-        elif it["src"] == "fred": df, err = load_fred(it["sym"], it["scale"]); grade = "C"; kou = "FRED仅收盘"
-        else: err = "无免费官方源"
-        if it["src"] == "yf" and not a.demo:
-            kou = ("Yahoo日线(保守取最近已完整UTC日，非纽约17:00)" if it["market"].startswith("外汇") else "Yahoo日线重采样") + (f"；{note}" if note else "")
-        status.append((it["code"], "失败" if df is None else "成功", err or ""))
+        else:
+            fresh, lbl, err = fetch_fresh(it)
+            cached = cache_load(it["code"])
+            df, mode, err2 = combine(cached, fresh)
+            if df is not None and mode == "fresh": cache_save(it["code"], df)
+            if lbl.startswith("Binance"): grade = "A"
+            if it["src"] == "fred": grade = "C"
+            kou = f"{lbl or '缓存'}日线重采样" + ("(非纽约17:00口径)" if it["market"].startswith("外汇") and lbl == "Yahoo" else "") \
+                  + (f"；{note}" if note else "") + ("；本期取数失败，沿用缓存" if mode == "cache" else "")
+            err = (err or "") if mode == "fresh" and df is not None else (err or err2 or "")
+        status.append((it["code"], "失败" if df is None else ("缓存" if mode == "cache" else "成功"), err or ""))
+        if df is not None and mode == "cache":
+            gaps.append((it["code"], "日线", f"本期取数失败，沿用缓存至 {df.index[-1].date()}", "缓存历史", "轻微", "否"))
         if df is None:
             gaps.append((it["code"], "MN/W1/D1", err or "无数据", "无", "是", "是"))
             results.append(dict(code=it["code"], name=it["name"], market=it["market"], item=it, grade="D", excl="数据缺口：" + (err or "无数据")))
@@ -892,6 +1019,10 @@ def main():
             results.append(dict(code=it["code"], name=it["name"], market=it["market"], item=it, grade="C", excl="可信度不足（仅收盘价，无法计算 ATR）"))
             continue
         df = trim_completed(df, "fut" if it["market"] in ("商品", "指数", "利率") else "fx", now)
+        if len(df) == 0 or df.index[-1] < pd.Timestamp(now.date()) - pd.Timedelta(days=6):
+            gaps.append((it["code"], "日线", "数据过期(最后K线 %s)" % (df.index[-1].date() if len(df) else "无"), "无", "是", "是"))
+            results.append(dict(code=it["code"], name=it["name"], market=it["market"], item=it, grade="D", excl="数据过期，不予使用")); continue
+        health.append((it["code"], mode, lbl or "缓存", str(df.index[-1].date())))
         try:
             r = analyze(it, df, now, grade)
         except Exception as ex:
@@ -907,9 +1038,20 @@ def main():
             df = synth(int(code), end=pd.Timestamp(now.date()) - pd.Timedelta(days=1), base=2.0, vol=.014)
             df["amount"] = 8e7; prem = (0.01, today) if cat != "跨境" else (0.12 if code == "513100" else 0.02, today)
         else:
-            df, err, esrc = load_etf(code, now)
+            try: fresh, err, esrc = load_etf(code, now)
+            except Exception as e: fresh, err, esrc = None, "取数异常:" + str(e)[:60], None
+            cached = cache_load(code)
+            df, mode, err2 = combine(cached, fresh)
+            if df is not None and mode == "fresh": cache_save(code, df)
+            if mode == "cache":
+                esrc = "缓存(本期取数失败)"; gaps.append((code, "日线", "本期取数失败，沿用缓存", "缓存历史", "轻微", "否"))
+            err = err or err2
             if df is not None:
                 df = trim_completed(df, "cn", now)
+                if len(df) == 0 or df.index[-1] < pd.Timestamp(now.date()) - pd.Timedelta(days=6):
+                    df, err = None, "数据过期，不予使用"
+            if df is not None:
+                health.append((code, mode or "fresh", esrc or "", str(df.index[-1].date())))
                 prem = etf_premium(code, df)
             time.sleep(.5)
         status.append((code, "失败" if df is None else "成功", err or ""))
@@ -925,6 +1067,10 @@ def main():
         results.append(r)
         if prem is None: gaps.append((code, "溢价", "净值/溢价无法确认", "无", "跨境类将被排除" if cat == "跨境" else "否", "否"))
     GL = [r for r in results if r["item"]["market"] != "A股ETF"]
+    tri_rows, tri_flag = ([], []) if a.demo else fx_triangle(GL)
+    for r in GL:
+        if tri_flag and r["item"]["market"] == "外汇" and any(c in r["code"].split("/") for c in tri_flag):
+            r["ok"] = False; r["excl"] = "数据不一致(三角校验：%s 相关交叉盘隐含价偏差>0.3%%)" % "/".join(tri_flag)
     AL = [r for r in results if r["item"]["market"] == "A股ETF"]
     gtop, gexc = build_board(GL, {"USD": 3, "JPY": 2})
     atop, aexc = build_board(AL, {})
@@ -1024,6 +1170,12 @@ def main():
     nprem = sum(1 for r in cb if r.get("premium") and r["premium"][0] >= .10)
     nban = sum(1 for r in cb if r.get("premium") and r["premium"][0] >= .15)
     H.append(f"<p class='note'>跨境类本期 {len(cb)} 只中 {nprem} 只因溢价 ≥10% 降级 / {nban} 只因 ≥15% 禁入；净值 T+1；溢价无法确认者计为数据缺口并不入榜。LME 铜无免费官方源，标「无法确认」。美债2Y仅有FRED收盘价（C级，不入榜）。</p>")
+    if tri_rows:
+        rs = sorted(tri_rows, key=lambda x: -abs(x[3]))[:12]
+        H.append("<h3>外汇三角一致性检查（用直盘推算交叉盘，偏差>0.3% 视为可疑）</h3>" + table(["交叉盘", "自身收盘", "直盘隐含价", "偏差%"], [[c, f"{p:.4f}", f"{i:.4f}", f"{d:+.2f}"] for c, p, i, d in rs]) +
+                 (f"<p><b>可疑币种：{'、'.join(tri_flag)}</b>——相关直盘本期不入榜，需核对数据源。</p>" if tri_flag else "<p>未发现可疑币种。</p>"))
+    nf = sum(1 for h in health if h[1] == "fresh"); nc = sum(1 for h in health if h[1] == "cache")
+    H.append(f"<p><b>数据健康</b>：最新数据取到 {nf} 个；本期取数失败、沿用缓存历史 {nc} 个；无可用数据 {len(ng)} 个。历史日/周/月线已保存在仓库 data/ 目录，源失败时用缓存兜底，数据过期超过 6 天的品种不使用。</p>")
     H.append(f"<p class='note'>数据源调用：成功 {len(status) - len(ng)} / 失败 {len(ng)}。周/月线一律由日线重采样（自然周W-FRI、自然月，以最后交易日收盘为收盘价），全池口径一致。是否延迟一日：否。</p>")
     # 模块3-6
     for pool, top, label in (("全球", gtop, "全球"), ("A股", atop, "A股")):
